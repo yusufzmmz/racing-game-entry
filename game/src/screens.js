@@ -7,6 +7,7 @@ import { gpStandings } from './career.js';
 import { buildTrack } from './track.js';
 
 function button(ctx, x, y, w, h, label, opts = {}) {
+  const prevAlign = ctx.textAlign;
   ctx.fillStyle = opts.hot ? '#ffd23e' : opts.dim ? '#3a3f46' : '#2f7fe0';
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, 8);
@@ -15,6 +16,7 @@ function button(ctx, x, y, w, h, label, opts = {}) {
   ctx.font = `bold ${opts.small ? 15 : 19}px system-ui, sans-serif`;
   ctx.textAlign = 'center';
   ctx.fillText(label, x + w / 2, y + h / 2 + (opts.small ? 5 : 7));
+  ctx.textAlign = prevAlign;
   return { id: opts.id, x, y, w, h };
 }
 
